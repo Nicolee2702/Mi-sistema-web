@@ -1,0 +1,15 @@
+{
+    "name": "miempresa/proyecto_final",
+    "description": "Sistema de fichas y reportes escolares",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Nicolee"
+        }
+    ],
+    "require": {
+        "dompdf/dompdf": "*",
+        "tecnickcom/tcpdf": "^6.10",
+        "mpdf/mpdf": "8.2"
+    }
+}

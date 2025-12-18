@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    /* === FONDO GENERAL === */
+    .bg-image {
+        background-image: url('../Proyecto_final/ie.png'); /* Ruta de tu imagen */
+        background-size: cover;          /* Cubre toda la pantalla sin distorsión */
+        background-position: center;     /* Centra la imagen */
+        background-repeat: no-repeat;    /* Evita repeticiones */
+        background-attachment: fixed;    /* Hace que el fondo se mantenga fijo */
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 1;                      /* ✅ Totalmente visible */
+        filter: brightness(1.1) contrast(1.1); /* Mejora brillo y nitidez */
+    }
+
+    /* === TARJETA (login o registro) === */
+    .bg-overlay {
+        background: rgba(255, 255, 255, 0.9); /* Más claro y visible */
+        backdrop-filter: blur(6px);           /* Desenfoque elegante */
+        max-width: 340px;
+        width: 100%;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+</style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 bg-gray-100 relative overflow-hidden">
+    <!-- Imagen de fondo -->
+    <div class="absolute inset-0 bg-image z-0"></div>
+    
+    <!-- Tarjeta de inicio de sesión -->
+    <div class="w-full max-w-md z-10 bg-overlay rounded-lg shadow-lg border border-gray-200 p-6">
+        <div class="space-y-1 text-center mb-6">
+            <!-- Logo antes del título -->
+            <img 
+                src="logo.png" 
+                alt="Logo de la empresa" 
+                class="mx-auto mb-4 h-16 w-auto object-contain"
+            />
+            <h1 class="text-2xl font-bold text-gray-900">Bienvenido de Nuevo</h1>
+            <p class="text-gray-600">
+                Ingresa tus datos para acceder al sistema
+            </p>
+        </div>
+        
+        <form id="loginForm" class="space-y-4">
+            <div class="space-y-2">
+                <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre y Apellidos</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Ej: Juan Pérez García"
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+            </div>
+            
+            <div class="space-y-2">
+                <label for="rol" class="block text-sm font-medium text-gray-700">Rol</label>
+                <select
+                    id="rol"
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                    <option value="">Selecciona un rol</option>
+                    <option value="tutor">Tutor</option>
+                    <option value="psicologa">Psicóloga</option>
+                    <option value="subdirectora">Subdirectora</option>
+                </select>
+            </div>
+            
+            <div class="space-y-2">
+                <label for="grado" class="block text-sm font-medium text-gray-700">Grado y Sesion</label>
+                <select
+                    id="grado"
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                >
+                    <option value="">Selecciona un grado</option>
+                    <optgroup label="1° Grado">
+                        <option value="1A">1A</option>
+                        <option value="1B">1B</option>
+                        <option value="1C">1C</option>
+                        <option value="1D">1D</option>
+                        <option value="1E">1E</option>
+                        <option value="1F">1F</option>
+                    </optgroup>
+                    <optgroups label="2° Grado">
+                        <option value="2A">2A</option>
+                        <option value="2B">2B</option>
+                        <option value="2C">2C</option>
+                        <option value="2D">2D</option>
+                        <option value="2E">2E</option>
+                    </optgroup>
+                    <optgroup label="3° Grado">
+                        <option value="3A">3A</option>
+                        <option value="3B">3B</option>
+                        <option value="3C">3C</option>
+                        <option value="3D">3D</option>
+                        <option value="3E">3E</option>
+                    </optgroup>
+                    <optgroup label="4° Grado">
+                        <option value="4A">4A</option>
+                        <option value="4B">4B</option>
+                        <option value="4C">4C</option>
+                        <option value="4D">4D</option>
+                        <option value="4E">4E</option>
+                    </optgroup>
+                    <optgroup label="5° Grado">
+                        <option value="5A">5A</option>
+                        <option value="5B">5B</option>
+                        <option value="5C">5C</option>
+                        <option value="5D">5D</option>
+                        <option value="5E">5E</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            
+            
+            <button
+                type="submit"
+                class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200"
+            >
+                Registrarse
+            </button>
+        </form>
+        
+        <div class="mt-6 text-center text-sm text-gray-600">
+            <p>¿No tienes una cuenta? <a href="#" class="text-blue-600 hover:underline">Regístrate</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Lógica básica de manejo del formulario (opcional, para simular envío)
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const rol = document.getElementById('rol').value;
+            const grado = document.getElementById('grado').value;
+            const sesion = document.getElementById('sesion').value;
+            console.log('Intento de inicio de sesión con:', { nombre, rol, grado, sesion });
+            alert('Inicio de sesión simulado. En una app real, aquí iría la lógica de autenticación.');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<?php
+session_start();
+include("conexion.php");
+
+header('Content-Type: application/json');
+
+// Verificar si se envió el email
+if (!isset($_POST['email'])) {
+    echo json_encode(['error' => 'Email no proporcionado']);
+    exit();
+}
+
+$email = trim($_POST['email']);
+
+// Buscar el usuario por email
+$stmt = $conexion->prepare("SELECT id, nombre_completo, email, cargo, activo, grado_seccion FROM datos1 WHERE email = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$resultado = $stmt->get_result();
+
+if ($resultado->num_rows === 0) {
+    echo json_encode(['error' => 'Usuario no encontrado']);
+    exit();
+}
+
+$usuario = $resultado->fetch_assoc();
+
+// Devolver información del usuario
+echo json_encode([
+    'id' => $usuario['id'],
+    'nombre' => $usuario['nombre_completo'],
+    'email' => $usuario['email'],
+    'cargo' => $usuario['cargo'],
+    'activo' => $usuario['activo'],
+    'grado_seccion' => $usuario['grado_seccion']
+]);
+
+$stmt->close();
+$conexion->close();
+?>
